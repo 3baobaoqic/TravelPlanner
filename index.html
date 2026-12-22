@@ -73,6 +73,7 @@
         // --- Constants ---
         const currencies = [
             { value: 'JPY', label: '日圓 (JPY)' },
+            { value: 'KRW', label: '韓元 (KRW)' },
             { value: 'TWD', label: '新台幣 (TWD)' }
         ];
 
@@ -3698,7 +3699,7 @@
                                                                     {/* [MODIFIED] 移除底框，縮小文字，改為簡約風格 */}
                                                                     <div className="flex items-center gap-2 mb-2 px-1">
                                                                         <div className={`h-3 w-1 rounded-full ${stat.currency === 'JPY' ? 'bg-red-400' : 'bg-blue-400'}`}></div>
-                                                                        <h4 className="font-bold text-gray-500 text-sm flex-1 tracking-wide">{stat.currency === 'JPY' ? '🇯🇵 日圓' : '🇹🇼 台幣'} 統計</h4>
+                                                                        <h4 className="font-bold text-gray-500 text-sm flex-1 tracking-wide">{stat.currency === 'JPY' ? '🇯🇵 日圓' : '🇹🇼 韓元': '🇹🇼 台幣'} 統計</h4>
                                                                     </div>
                                                                     
                                                                     <div className="bg-[#F5FDFC] p-4 rounded-xl border border-[#eeeeee]">
