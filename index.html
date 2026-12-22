@@ -3430,8 +3430,8 @@
                                                             <input type="date" value={setupForm.startDate} onChange={e=>setSetupForm({...setupForm, startDate:e.target.value})} className="flex-1 p-3 border border-[#eeeeee] bg-[#E2E2E2] rounded-xl text-sm outline-none text-gray-700 font-bold" />
                                                             <input type="date" value={setupForm.endDate} onChange={e=>setSetupForm({...setupForm, endDate:e.target.value})} className="flex-1 p-3 border border-[#eeeeee] bg-[#E2E2E2] rounded-xl text-sm outline-none text-gray-700 font-bold" />
                                                         </div>
-                                                        <select value={setupForm.currency} onChange={e=>setSetupForm({...formData, currency:e.target.value})} className="w-full p-3 border border-[#eeeeee] bg-[#E2E2E2] rounded-xl text-sm font-bold outline-none text-gray-700">
-                                                            {currencies.map(c=><option key={c.value} value={c.value}>{c.label}</option>)}
+                                                        <select value={setupForm.currency} onChange={e=>setSetupForm({...setupForm, currency:e.target.value})} className="w-full p-3 border border-[#eeeeee] bg-[#E2E2E2] rounded-xl text-sm font-bold outline-none text-gray-700">
+                                                        {currencies.map(c=><option key={c.value} value={c.value}>{c.label}</option>)}
                                                         </select>
                                                         <div className="grid grid-cols-2 gap-2">
                                                             <input placeholder="您的暱稱" value={setupForm.nickname} onChange={e=>setSetupForm({...setupForm, nickname:e.target.value})} className="w-full p-3 border border-[#eeeeee] bg-[#E2E2E2] rounded-xl outline-none focus:ring-2 focus:ring-[#0ABAB5] text-gray-700 font-bold" />
@@ -3697,10 +3697,12 @@
                                                             expenseStatsByCurrency.map(stat => (
                                                                 <div key={stat.currency} className="space-y-4 pt-4 mt-4 border-t-2 border-dashed border-gray-200 first:border-0 first:mt-0 first:pt-0">
                                                                     {/* [MODIFIED] 移除底框，縮小文字，改為簡約風格 */}
-                                                                    <div className="flex items-center gap-2 mb-2 px-1">
-                                                                        <div className={`h-3 w-1 rounded-full ${stat.currency === 'JPY' ? 'bg-red-400' : 'bg-blue-400'}`}></div>
-                                                                        <h4 className="font-bold text-gray-500 text-sm flex-1 tracking-wide">{stat.currency === 'JPY' ? '🇯🇵 日圓' : '🇹🇼 韓元': '🇹🇼 台幣'} 統計</h4>
-                                                                    </div>
+                                                                   <div className="flex items-center gap-2 mb-2 px-1">
+                                                                     <div className={`h-3 w-1 rounded-full ${stat.currency === 'JPY' ? 'bg-red-400' : stat.currency === 'KRW' ? 'bg-purple-400' : 'bg-blue-400'}`}></div>
+                                                                       <h4 className="font-bold text-gray-500 text-sm flex-1 tracking-wide">
+                                                                         {stat.currency === 'JPY' ? '🇯🇵 日圓' : stat.currency === 'KRW' ? '🇰🇷 韓元' : '🇹🇼 台幣'} 統計
+                                                                       </h4>
+                                                                   </div>
                                                                     
                                                                     <div className="bg-[#F5FDFC] p-4 rounded-xl border border-[#eeeeee]">
                                                                         <h3 className="font-bold text-gray-700 mb-4 text-sm flex items-center gap-2">
